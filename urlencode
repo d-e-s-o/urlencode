@@ -1,6 +1,6 @@
 #!/usr/bin/python
 
-# Copyright (C) 2021 Daniel Mueller <deso@posteo.net>
+# Copyright (C) 2021-2025 Daniel Mueller <deso@posteo.net>
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 from urllib.parse import (
@@ -9,12 +9,17 @@ from urllib.parse import (
 from sys import (
   argv,
   exit,
+  stdin,
 )
 
 def main(args):
   """URL-encode all arguments passed to the program."""
-  for arg in args:
-    print(quote_plus(arg))
+  if stdin.isatty():
+    for arg in args:
+      print(quote_plus(arg))
+  else:
+    for line in stdin.readlines():
+      print(quote_plus(line.rstrip("\n")))
   return 0
 
 
